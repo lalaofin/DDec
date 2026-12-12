@@ -1,0 +1,18 @@
+{
+  "name": "ddec",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Civilian safety-information app: verified alerts, guidance and privacy-first reporting.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:api": "pnpm --filter @ddec/api dev",
+    "dev:web": "pnpm --filter @ddec/web dev",
+    "dev:mobile": "pnpm --filter @ddec/mobile start",
+    "db:migrate": "pnpm --filter @ddec/api migrate",
+    "db:seed-demo": "pnpm --filter @ddec/api seed-demo",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "check:secrets": "node scripts/check-no-secrets.mjs"
+  }
+}
