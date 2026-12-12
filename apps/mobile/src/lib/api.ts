@@ -1,18 +1,31 @@
 import { useCallback, useEffect, useState } from "react";
 import * as SecureStore from "expo-secure-store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 import type { ApiError } from "@ddec/shared";
 
 /** Public, non-secret base URL of the API. */
 export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:4000";
 const TOKEN_KEY = "ddec.session";
 
-/** Session tokens live only in the platform keystore (Keychain / Android Keystore). */
-export const tokenStore = {
-  get: () => SecureStore.getItemAsync(TOKEN_KEY),
-  set: (t: string) => SecureStore.setItemAsync(TOKEN_KEY, t, { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY }),
-  clear: () => SecureStore.deleteItemAsync(TOKEN_KEY),
-};
+/**
+ * Session tokens live only in the platform keystore (Keychain / Android Keystore).
+ * The Expo web preview has no keystore, so it keeps the token in memory only
+ * (lost on reload). The production web app is apps/web, which uses an httpOnly cookie.
+ */
+let memoryToken: string | null = null;
+export const tokenStore =
+  Platform.OS === "web"
+    ? {
+        get: async () => memoryToken,
+        set: async (t: string) => void (memoryToken = t),
+        clear: async () => void (memoryToken = null),
+      }
+    : {
+        get: () => SecureStore.getItemAsync(TOKEN_KEY),
+        set: (t: string) => SecureStore.setItemAsync(TOKEN_KEY, t, { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY }),
+        clear: () => SecureStore.deleteItemAsync(TOKEN_KEY),
+      };
 
 export class ApiRequestError extends Error {
   constructor(

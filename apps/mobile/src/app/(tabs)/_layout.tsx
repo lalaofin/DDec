@@ -17,7 +17,7 @@ export default function TabsLayout() {
   const { prefs, ready } = usePrefs();
   if (ready && !prefs.onboarded) return <Redirect href="/onboarding" />;
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: "#0B4F8A", tabBarInactiveTintColor: "#555", tabBarLabelStyle: { fontSize: 12 } }}>
+    <Tabs screenOptions={{ tabBarActiveTintColor: "#0B4F8A", tabBarInactiveTintColor: "#555", tabBarLabelStyle: { fontSize: 12, lineHeight: 16 }, tabBarStyle: { minHeight: 64 } }}>
       {TABS.map((tab) => (
         <Tabs.Screen
           key={tab.name}
@@ -26,7 +26,7 @@ export default function TabsLayout() {
             title: t(prefs.language, tab.key),
             tabBarAccessibilityLabel: t(prefs.language, tab.key),
             tabBarIcon: ({ color }) => (
-              <Text style={{ color, fontSize: 18 }} importantForAccessibility="no">
+              <Text style={{ color, fontSize: 18, lineHeight: 22 }} importantForAccessibility="no">
                 {tab.icon}
               </Text>
             ),
