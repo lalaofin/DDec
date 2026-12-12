@@ -70,10 +70,10 @@ export class RegionGuidanceService {
       created_at: Date;
       updated_at: Date;
     }>(
-      `SELECT g.* FROM safety_guidance g LEFT JOIN regions r ON r.id = g.region_id
-       WHERE g.region_id = $1 AND ($2 OR NOT g.is_demo)
-       ORDER BY g.language = $3 DESC, g.updated_at DESC`,
-      [regionId ?? null, this.demoModeEnabled],
+      `SELECT g.* FROM safety_guidance g
+       WHERE g.region_id = $1::text AND ($2::boolean OR NOT g.is_demo)
+       ORDER BY (g.language = $3::text) DESC, g.updated_at DESC`,
+      [regionId ?? null, this.demoModeEnabled, language],
     );
     const regional: SafetyGuidance[] = res.rows.map((g) => ({
       id: g.id,

@@ -12,7 +12,8 @@ export async function applyRetention(db: Db, now = new Date()) {
     "UPDATE observation_reports SET description=NULL, updated_at=now() WHERE state IN ('rejected','duplicate') AND decided_at < $1 AND description IS NOT NULL",
     [days(RETENTION.rejectedReportContentDays)],
   );
-  const reports = await db.query("DELETE FROM observation_reports WHERE created_at < $1 AND NOT is_demo", [
+  // Seeded fictional examples are kept; every user-submitted report (including in demo regions) expires.
+  const reports = await db.query("DELETE FROM observation_reports WHERE created_at < $1 AND reporter_ref <> 'demo-seed'", [
     days(RETENTION.reportsDays),
   ]);
   const sessions = await db.query("DELETE FROM sessions WHERE expires_at < $1", [now]);

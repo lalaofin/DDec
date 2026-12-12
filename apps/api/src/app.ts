@@ -69,7 +69,6 @@ export async function buildApp(deps: AppDeps) {
               res: (res) => ({ statusCode: res.statusCode }),
             },
           },
-    disableRequestLogging: false,
   });
 
   const mailer = deps.mailer ?? new DevMailer();
@@ -84,7 +83,12 @@ export async function buildApp(deps: AppDeps) {
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cookie);
   await app.register(cors, { origin: config.corsOrigins, credentials: true });
-  await app.register(rateLimit, { max: 300, timeWindow: "1 minute" });
+  // IP addresses are used only in memory by the rate limiter and never stored or logged.
+  await app.register(rateLimit, {
+    max: 300,
+    timeWindow: "1 minute",
+    allowList: config.nodeEnv === "test" ? ["127.0.0.1"] : [],
+  });
 
   app.decorateRequest("auth", null);
   app.addHook("onRequest", async (req) => {

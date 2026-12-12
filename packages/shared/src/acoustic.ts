@@ -136,7 +136,11 @@ export function harmonicFeatures(
   for (let i = bandStart; i <= bandEnd; i++) band.push(mag[i] ?? 0);
   band.sort((a, b) => a - b);
   const median = band[Math.floor(band.length / 2)] ?? 0;
-  if (median <= 0) return { levelDb, f0: null, harmonicity: 0 };
+  const bandMax = band[band.length - 1] ?? 0;
+  if (median <= 1e-9 || bandMax <= 0) return { levelDb, f0: null, harmonicity: 0 };
+  // A harmonic counts as present only if it is a clear peak above the noise floor
+  // AND within 26 dB of the strongest component (rejects window leakage of a pure tone).
+  const presenceThreshold = Math.max(median * 4, bandMax * 0.05);
 
   const peakAround = (hz: number) => {
     const c = Math.round(hz / binHz);
@@ -153,7 +157,7 @@ export function harmonicFeatures(
     for (let h = 1; h <= policy.harmonics; h++) {
       const p = peakAround(f * h);
       sum += p;
-      if (p > median * 4) present += 1;
+      if (p > presenceThreshold) present += 1;
     }
     // Require several harmonics to be present, not a single tone.
     if (present < 3) continue;
