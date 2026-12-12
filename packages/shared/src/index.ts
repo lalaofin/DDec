@@ -11,3 +11,4 @@ export * from "./guidance";
 export * from "./display";
 export * from "./i18n";
 export * from "./api-types";
+export * from "./acoustic";

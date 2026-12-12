@@ -120,6 +120,20 @@ export default function Settings() {
         </p>
       </section>
 
+      <section aria-labelledby="mic-h">
+        <h2 id="mic-h">Microphone (optional, experimental)</h2>
+        <p>
+          The <Link href="/listen">listening feature</Link> is off by default. When you start it, the microphone is used only while
+          that page is open, the sound is analysed on this device and immediately discarded, and nothing is uploaded.
+          Status: <strong>{prefs.acousticCueEnabled ? "allowed by you" : "off"}</strong>.
+        </p>
+        {prefs.acousticCueEnabled && (
+          <button type="button" className="secondary" onClick={() => update({ acousticCueEnabled: false })}>
+            Turn off the listening feature
+          </button>
+        )}
+      </section>
+
       <section aria-labelledby="src-h">
         <h2 id="src-h">Sources used</h2>
         {meta.error && <ErrorState error={meta.error} onRetry={meta.reload} />}

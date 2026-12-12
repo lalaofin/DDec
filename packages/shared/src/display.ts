@@ -53,6 +53,7 @@ export const OBSERVATION_CATEGORY_LABELS: Record<ObservationCategory, string> = 
   aerial_object_heard: "Aerial object heard",
   explosion_or_impact_heard: "Explosion or impact heard",
   debris_seen: "Debris seen (do not approach)",
+  acoustic_cue: "Engine-like sound noticed by the app's listening feature (unverified)",
   other: "Other observation",
 };
 

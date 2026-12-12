@@ -52,6 +52,10 @@ export default function ReportPage() {
   useEffect(() => {
     void loadMine();
   }, [user]);
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("category");
+    if (c && (OBSERVATION_CATEGORIES as readonly string[]).includes(c)) setCategory(c as ObservationCategory);
+  }, []);
 
   function selectAreaFromLocationOnce() {
     if (!region || !navigator.geolocation) return;

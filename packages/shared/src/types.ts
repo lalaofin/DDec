@@ -115,6 +115,8 @@ export const OBSERVATION_CATEGORIES = [
   "aerial_object_heard",
   "explosion_or_impact_heard",
   "debris_seen",
+  /** Chosen by the user after the optional on-device acoustic cue. Never sent automatically. */
+  "acoustic_cue",
   "other",
 ] as const;
 export type ObservationCategory = (typeof OBSERVATION_CATEGORIES)[number];
